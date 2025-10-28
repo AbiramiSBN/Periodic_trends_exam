@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Honors Chemistry — Unit 4 Periodic Trends — 85Q Quiz</title>
+<style>
+  :root{
+    --bg:#0b1020;--panel:#121a33;--muted:#9fb3ff;--ink:#e8eeff;--accent:#6aa7ff;--accent2:#9cf0ff;--right:#1ec972;--wrong:#ff5a7a
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;background:linear-gradient(180deg,#0b1020 0%,#0b1020cc 50%,#0b102000 100%);backdrop-filter:blur(6px);z-index:5}
+  .wrap{max-width:1000px;margin:0 auto;padding:20px}
+  h1{margin:8px 0 4px;font-size:clamp(20px,4vw,30px)}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:12px}
+  .panel{background:var(--panel);border:1px solid #22315f;border-radius:14px;padding:18px;margin:12px 0;box-shadow:0 6px 24px #0006}
+  details.panel summary{cursor:pointer;font-weight:700}
+  .controls{display:flex;gap:10px;flex-wrap:wrap}
+  button{background:linear-gradient(180deg,var(--accent),#468bff);color:#061028;border:none;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px #0006}
+  button.secondary{background:#24376f;color:var(--ink)}
+  button.ghost{background:transparent;border:1px solid #294189}
+  button:disabled{opacity:.6;cursor:not-allowed}
+  .topic{margin:24px 0}
+  .topic h2{margin:0 0 8px;font-size:clamp(16px,3.2vw,22px);color:var(--accent2)}
+  .q{padding:14px 14px 8px;border:1px solid #22315f;border-radius:12px;margin:12px 0;background:#0f1730}
+  .q h3{margin:0 0 8px;font-size:16px}
+  .choices{display:grid;gap:8px}
+  label.choice{display:flex;gap:10px;align-items:flex-start;padding:8px;border:1px solid #233257;border-radius:10px;background:#101a35}
+  label.choice:hover{border-color:#3552a7}
+  .badge{font-size:12px;padding:2px 8px;border-radius:999px;background:#1b2a58;color:#cfe2ff;margin-left:8px}
+  .hidden{display:none}
+  .key .ok{color:var(--right)}
+  .key .no{color:var(--wrong)}
+  .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+  .scorecard{display:grid;gap:8px}
+  .scorecard .row{display:flex;justify-content:space-between;border:1px dashed #2c3f7a;border-radius:10px;padding:8px 12px}
+  .key details{margin:10px 0}
+  .pill{display:inline-block;padding:2px 8px;border:1px solid #2f4aa0;border-radius:999px;color:#b7cbff;background:#0e1731}
+  .footer{font-size:12px;color:#a5b7ff8f;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Honors Chemistry — Unit 4: Periodic Trends — 85‑Question MC Quiz</h1>
+    <div class="sub">Subtopics: 4.1 Periodic Table & Law (10) • 4.2 e⁻ Configs & Oxidation States (15) • 4.3 Coulomb’s Law (10) • 4.4 Atomic Radius (10) • 4.5 Ionic Radius (10) • 4.6 Ionization Energy (10) • 4.7 Electronegativity (10) • 4.8 Metallic vs Nonmetallic Reactivity (10)</div>
+    <div class="controls">
+      <button id="btnSubmit">Submit & Score</button>
+      <button id="btnReset" class="secondary">Reset</button>
+      <button id="btnJumpKey" class="ghost">Jump to Answer Key</button>
+      <span class="pill">Answers & explanations are hidden until you submit.</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="quiz"></section>
+  <section id="results" class="panel hidden">
+    <h2>Results</h2>
+    <div id="overall" class="panel"></div>
+    <div id="byTopic" class="scorecard"></div>
+  </section>
+  <section id="answerKey" class="panel key hidden">
+    <h2>Answer Key & Explanations</h2>
+    <p class="sub">Review each item below. Letters refer to the option label chosen in the quiz.</p>
+    <div id="keyItems"></div>
+  </section>
+  <p class="footer">Built for WCPSS Unit 4 practice — scoring, reset, and end‑only answers as requested.</p>
+</main>
+<script>
+// ====== DATA ======
+// Each question: {id, topic:"4.x", q, choices:["..."], answer:0-3, explanation}
+const QUESTIONS = [
+// ===== 4.1 Periodic Table & Periodic Law (10) =====
+{id: "4.1-1", topic:"4.1", q:"Which pair of elements will have the most similar chemical properties?", choices:["Na and Mg","C and N","F and Cl","K and Cu"], answer:2, explanation:"Elements in the same group (F and Cl, Group 17) share valence electron configurations, yielding similar properties."},
+{id: "4.1-2", topic:"4.1", q:"Mendeleev arranged his periodic table primarily by __ and left blanks for undiscovered elements.", choices:["increasing atomic number","increasing atomic mass","decreasing electronegativity","alphabetical order"], answer:1, explanation:"Mendeleev used increasing atomic mass and predicted properties of missing elements; Moseley later re-ordered by atomic number."},
+{id: "4.1-3", topic:"4.1", q:"Who established that atomic number (nuclear charge) is the correct basis for periodic order?", choices:["Lothar Meyer","Henry Moseley","Niels Bohr","Ernest Rutherford"], answer:1, explanation:"Moseley’s X‑ray experiments tied periodic order to nuclear charge (atomic number)."},
+{id: "4.1-4", topic:"4.1", q:"Periodic Law states that when elements are arranged by increasing atomic number, their physical and chemical properties __.", choices:["increase linearly","are random","show a repeating pattern","all become metallic"], answer:2, explanation:"Properties recur periodically with atomic number, producing repeating trends across periods."},
+{id: "4.1-5", topic:"4.1", q:"Elements in the same period have the same __.", choices:["number of valence electrons","valence shell (principal energy level)","oxidation state","electronegativity"], answer:1, explanation:"Across a period, elements occupy the same highest principal energy level n."},
+{id: "4.1-6", topic:"4.1", q:"Why did Mendeleev sometimes place elements out of strict mass order?", choices:["To group elements by color","He made random choices","To align elements with similar properties","He lacked accurate symbols"], answer:2, explanation:"He prioritized grouping by properties, anticipating that measured masses for some elements were wrong."},
+{id: "4.1-7", topic:"4.1", q:"Which statement is true for modern periodic table organization?", choices:["Elements are arranged by increasing atomic mass","Elements are arranged by increasing atomic number","Metals are arranged alphabetically","Periods contain elements with identical properties"], answer:1, explanation:"Modern tables follow increasing atomic number; properties vary predictably across a period."},
+{id: "4.1-8", topic:"4.1", q:"Which set lists only transition metals?", choices:["Fe, Cu, Ag","Na, Mg, Al","C, N, O","K, Ca, Ga"], answer:0, explanation:"Fe, Cu, Ag lie in the d‑block and are classic transition metals."},
+{id: "4.1-9", topic:"4.1", q:"A vertical column on the periodic table is called a __ and tends to have elements with __.", choices:["period; different valence electrons","group; similar valence electron counts","period; identical radii","group; identical atomic numbers"], answer:1, explanation:"Groups (families) share valence electron counts → similar chemical behavior."},
+{id: "4.1-10", topic:"4.1", q:"Which pair best explains repeating trends?", choices:["Atomic number and electron configuration","Atomic mass and density","Melting point and color","Isotopes and mass number"], answer:0, explanation:"Increasing atomic number drives predictable filling of orbitals → repeating electron configurations and periodic trends."},
+
+// ===== 4.2 Electron Config of Ions & Oxidation States (15) =====
+{id:"4.2-1", topic:"4.2", q:"What is the electron configuration of Ca²⁺ (Z=20)?", choices:["[Ar]4s2","[Ne]3s2","[Ar]","[Kr]"], answer:2, explanation:"Neutral Ca is [Ar]4s²; losing two 4s electrons yields [Ar]."},
+{id:"4.2-2", topic:"4.2", q:"Which ion is isoelectronic with Ne?", choices:["Na⁺","Al³⁺","O²⁻","All of these"], answer:3, explanation:"Na⁺, Al³⁺, and O²⁻ (also F⁻, N³⁻, Mg²⁺) each have 10 electrons like Ne."},
+{id:"4.2-3", topic:"4.2", q:"For transition metal cations, electrons are removed in which order?", choices:["(n−1)d then ns then np","np then ns then (n−1)d","ns then np then (n−1)d","np then (n−1)d then ns"], answer:1, explanation:"Highest energy p removed first, then s, then d for transition/other metals."},
+{id:"4.2-4", topic:"4.2", q:"The most common oxidation state for Group 1 metals is __ and for Group 17 nonmetals is __.", choices:["+1 and −1","+2 and −2","0 and −1","+3 and −3"], answer:0, explanation:"Alkali metals lose one electron (+1); halogens gain one (−1)."},
+{id:"4.2-5", topic:"4.2", q:"Which species is least likely to form?", choices:["Sr²⁺","Al³⁺","K²⁺","Cl⁻"], answer:2, explanation:"K readily forms +1, not +2, because removing a second electron breaks into a stable noble‑gas core."},
+{id:"4.2-6", topic:"4.2", q:"Electron configuration of S²⁻ is __.", choices:["[Ne]3s²3p⁴","[Ne]3s²3p⁶","[Ar]","[He]2s²2p⁶"], answer:1, explanation:"Neutral S is [Ne]3s²3p⁴; adding 2 e⁻ fills 3p → [Ne]3s²3p⁶ = [Ar]."},
+{id:"4.2-7", topic:"4.2", q:"What is the electron configuration for Fe³⁺? (Fe: [Ar]4s²3d⁶)", choices:["[Ar]4s²3d³","[Ar]3d⁵","[Ar]4s¹3d⁵","[Ar]3d³"], answer:1, explanation:"Remove p then s then d → remove 2 from 4s and 1 from 3d: [Ar]3d⁵."},
+{id:"4.2-8", topic:"4.2", q:"Main‑group cations typically lose electrons from which orbitals first?", choices:["Highest energy p then s","(n−1)d first","s then p","f orbitals first"], answer:0, explanation:"For representative elements, remove highest‑energy p then s electrons."},
+{id:"4.2-9", topic:"4.2", q:"Which set contains only noble‑gas configurations?", choices:["K⁺, Ca²⁺, Cl⁻","K²⁺, Sc³⁺, Cl⁻","Fe²⁺, Cu⁺, Zn²⁺","Na, Mg²⁺, Al³⁺"], answer:0, explanation:"K⁺ ([Ar]), Ca²⁺ ([Ar]), and Cl⁻ ([Ar]) all match Ar."},
+{id:"4.2-10", topic:"4.2", q:"The most common oxidation number for Al is __ because __.", choices:["+1; it loses one p electron","+2; it loses two s electrons","+3; it loses its 3 p and s valence electrons","−3; it gains three electrons"], answer:2, explanation:"Al: [Ne]3s²3p¹ → loses three valence e⁻ to reach [Ne]."},
+{id:"4.2-11", topic:"4.2", q:"Which ion is NOT isoelectronic with Ar?", choices:["Ca²⁺","K⁺","Cl⁻","S⁻"], answer:3, explanation:"Ca²⁺, K⁺, and Cl⁻ each have 18 e⁻. S⁻ would have 17 e⁻; S²⁻ has 18."},
+{id:"4.2-12", topic:"4.2", q:"For Cu (neutral: [Ar]4s¹3d¹⁰), Cu²⁺ is __.", choices:["[Ar]4s¹3d⁹","[Ar]3d⁹","[Ar]3d¹⁰","[Ar]4s²3d⁸"], answer:1, explanation:"Remove p then s then d → remove 4s¹ and one from 3d → [Ar]3d⁹."},
+{id:"4.2-13", topic:"4.2", q:"Which element most commonly shows −2 oxidation state in compounds?", choices:["O","Na","Al","Cl"], answer:0, explanation:"Group 16 nonmetals (e.g., O, S) commonly form −2 in binary compounds with metals."},
+{id:"4.2-14", topic:"4.2", q:"N³⁻ is isoelectronic with __.", choices:["Ne","Na","F","Mg"], answer:0, explanation:"N (7 e⁻) + 3 = 10 → Ne."},
+{id:"4.2-15", topic:"4.2", q:"Which statement about Ag is correct?", choices:["Ag commonly forms Ag³⁺","Ag commonly forms Ag⁺","Ag commonly forms Ag²⁻","Ag has −1 oxidation in AgCl"], answer:1, explanation:"Silver’s most common state is +1 due to its d¹⁰s¹ configuration favoring loss of the 5s electron."},
+
+// ===== 4.3 Coulomb’s Law (10) =====
+{id:"4.3-1", topic:"4.3", q:"According to Coulomb’s law, the attractive force between nucleus and electron increases when __.", choices:["distance increases","nuclear charge increases","shielding increases","electron energy level increases"], answer:1, explanation:"Force is directly proportional to charge and inversely proportional to distance."},
+{id:"4.3-2", topic:"4.3", q:"Which has the stronger nuclear attraction on valence electrons: O or F?", choices:["O","F","Same","Cannot be determined"], answer:1, explanation:"F has more protons at similar distance → larger attraction (higher Zeff)."},
+{id:"4.3-3", topic:"4.3", q:"Down a group, attraction between nucleus and valence electrons generally decreases because __.", choices:["nuclear charge decreases","distance increases due to higher n","electrons become positive","neutrons repel electrons"], answer:1, explanation:"Valence electrons are farther (higher principal level) → weaker attraction."},
+{id:"4.3-4", topic:"4.3", q:"Which pair shows stronger Coulombic attraction on valence electrons? Mg or Ba?", choices:["Mg","Ba","Equal","Depends on isotope"], answer:0, explanation:"Ba has more protons but much larger distance/shielding; Mg’s smaller radius gives stronger attraction to valence e⁻."},
+{id:"4.3-5", topic:"4.3", q:"Across a period left→right, Coulombic attraction generally __ and explains __.", choices:["decreases; larger atomic radii","increases; decreasing atomic radii","stays constant; constant radii","increases; increasing metallic character"], answer:1, explanation:"Higher Z with similar shielding increases attraction → smaller radii and higher IE/EN."},
+{id:"4.3-6", topic:"4.3", q:"Which experiences stronger attraction to its nucleus: Na (3s¹) or Cs (6s¹)?", choices:["Na","Cs","Same","Cannot determine"], answer:0, explanation:"Cs valence e⁻ is much farther (n=6) and shielded; Na holds 3s more strongly."},
+{id:"4.3-7", topic:"4.3", q:"Greater effective nuclear charge (Zeff) at similar distance leads to __.", choices:["larger radius","lower ionization energy","higher electronegativity","lower attraction"], answer:2, explanation:"Higher Zeff strengthens pull on shared electrons → higher EN (and IE), smaller radius."},
+{id:"4.3-8", topic:"4.3", q:"Which has stronger attraction to valence e⁻: N or Te?", choices:["N","Te","Equal","Te because more protons dominates distance"], answer:0, explanation:"Despite more protons, Te valence e⁻ are much farther; N’s smaller size → stronger attraction per Coulomb’s law."},
+{id:"4.3-9", topic:"4.3", q:"Adding inner shells primarily affects attraction by __.", choices:["increasing charge","increasing distance and shielding","decreasing nuclear mass","increasing isotope stability"], answer:1, explanation:"More inner shells → greater e⁻‑e⁻ repulsion and larger radius → weaker nuclear pull on valence e⁻."},
+{id:"4.3-10", topic:"4.3", q:"In isoelectronic cations, as nuclear charge increases, ionic radius __ because __.", choices:["increases; more electrons","decreases; stronger attraction","increases; more shielding","stays constant; same electrons"], answer:1, explanation:"Same electrons, higher Z pulls them closer → smaller radius."},
+
+// ===== 4.4 Atomic Radius (10) =====
+{id:"4.4-1", topic:"4.4", q:"Which atom is larger? Si or P", choices:["Si","P","Same","Cannot be determined"], answer:0, explanation:"Across a period, radius decreases left→right; Si (left of P) is larger."},
+{id:"4.4-2", topic:"4.4", q:"Which is largest: Na, Mg, or Al?", choices:["Na","Mg","Al","All equal"], answer:0, explanation:"Across period 3, size decreases left→right → Na > Mg > Al."},
+{id:"4.4-3", topic:"4.4", q:"Trend for atomic radius down a group is __.", choices:["decrease","increase","no change","alternates"], answer:1, explanation:"Adding shells increases distance → larger atoms down a group."},
+{id:"4.4-4", topic:"4.4", q:"Which is smallest: F, Cl, Br, I?", choices:["F","Cl","Br","I"], answer:0, explanation:"Up a group and to the right → smallest; F is top of Group 17."},
+{id:"4.4-5", topic:"4.4", q:"Arrange C, O, F in increasing atomic radius.", choices:["F < O < C","C < O < F","O < F < C","C < F < O"], answer:0, explanation:"Across period 2, radius decreases left→right: C (largest), then O, then F (smallest)."},
+{id:"4.4-6", topic:"4.4", q:"Which is larger: K or Br?", choices:["K","Br","Same","Depends on isotope"], answer:0, explanation:"Across the same period, metals at left are larger; K > Br."},
+{id:"4.4-7", topic:"4.4", q:"Which has the greatest radius: Li, O, C, F?", choices:["Li","O","C","F"], answer:0, explanation:"Same period 2; farthest left (Li) is largest."},
+{id:"4.4-8", topic:"4.4", q:"Which is larger: Xe or Kr?", choices:["Xe","Kr","Same","Depends on phase"], answer:0, explanation:"Down Group 18, radius increases → Xe > Kr."},
+{id:"4.4-9", topic:"4.4", q:"The primary reason atomic radius decreases across a period is __.", choices:["adding shells","reduced proton count","increased effective nuclear charge","less shielding"], answer:2, explanation:"Z increases while shielding is roughly constant → higher Zeff pulls electrons closer."},
+{id:"4.4-10", topic:"4.4", q:"Which pair is correct for larger atom first?", choices:["P > Si","Cl > P","Mg > K","Xe > Kr"], answer:3, explanation:"Only Xe > Kr is true. P < Si (left is larger), Cl < P, Mg < K (down group larger)."},
+
+// ===== 4.5 Ionic Radius (10) =====
+{id:"4.5-1", topic:"4.5", q:"Relative size vs parent: a cation is __ and an anion is __.", choices:["larger; smaller","smaller; larger","same; same","smaller; same"], answer:1, explanation:"Cations lose a shell → smaller; anions gain e⁻ → e⁻–e⁻ repulsion increases → larger."},
+{id:"4.5-2", topic:"4.5", q:"Which is larger: Cl or Cl⁻?", choices:["Cl","Cl⁻","Same","Depends on isotope"], answer:1, explanation:"Adding an electron increases repulsion and radius; Cl⁻ > Cl."},
+{id:"4.5-3", topic:"4.5", q:"Which is larger: Na or Na⁺?", choices:["Na","Na⁺","Same","Cannot tell"], answer:0, explanation:"Na⁺ has lost its 3s shell; ionic radius is much smaller than neutral Na."},
+{id:"4.5-4", topic:"4.5", q:"Order the isoelectronic series by increasing radius: Na⁺, Mg²⁺, Al³⁺.", choices:["Na⁺ < Mg²⁺ < Al³⁺","Al³⁺ < Mg²⁺ < Na⁺","Mg²⁺ < Al³⁺ < Na⁺","Al³⁺ < Na⁺ < Mg²⁺"], answer:1, explanation:"Same electrons (10). Higher Z pulls tighter → smallest Al³⁺, then Mg²⁺, then Na⁺ largest."},
+{id:"4.5-5", topic:"4.5", q:"Which is larger: O or O²⁻?", choices:["O","O²⁻","Same","Depends on spin"], answer:1, explanation:"Adding two electrons increases e⁻ repulsion → O²⁻ larger."},
+{id:"4.5-6", topic:"4.5", q:"Place As, As³⁺, As³⁻, As⁵⁺ in decreasing radius.", choices:["As³⁻ > As > As³⁺ > As⁵⁺","As > As³⁻ > As³⁺ > As⁵⁺","As³⁺ > As⁵⁺ > As > As³⁻","As⁵⁺ > As³⁺ > As³⁻ > As"], answer:0, explanation:"Anion (gained e⁻) is largest; higher positive charge shrinks more → As⁵⁺ smallest."},
+{id:"4.5-7", topic:"4.5", q:"Which is larger: Mg or Mg²⁺?", choices:["Mg","Mg²⁺","Same","Depends on allotrope"], answer:0, explanation:"Mg²⁺ lost its 3s shell → smaller than neutral Mg."},
+{id:"4.5-8", topic:"4.5", q:"For isoelectronic anions P³⁻, S²⁻, Cl⁻, the smallest is __.", choices:["P³⁻","S²⁻","Cl⁻","All same"], answer:2, explanation:"Same 18 electrons; highest Z (Cl) pulls e⁻ cloud tighter → smallest radius."},
+{id:"4.5-9", topic:"4.5", q:"Which has the larger ionic radius: Fe²⁺ or Fe³⁺?", choices:["Fe²⁺","Fe³⁺","Same","Depends on isotope"], answer:0, explanation:"Lower positive charge → weaker pull → larger radius; Fe²⁺ > Fe³⁺."},
+{id:"4.5-10", topic:"4.5", q:"K⁺ vs Li⁺: which is larger and why?", choices:["K⁺; more electrons","Li⁺; fewer protons","K⁺; occupies a higher principal energy level","Li⁺; less shielding"], answer:2, explanation:"Even as cations, K⁺ retains higher n shell distance overall than Li⁺ → larger."},
+
+// ===== 4.6 Ionization Energy (10) =====
+{id:"4.6-1", topic:"4.6", q:"First ionization energy (IE₁) across a period generally __.", choices:["decreases","increases","stays constant","oscillates randomly"], answer:1, explanation:"Higher Zeff across a period strengthens hold on valence e⁻ → IE increases."},
+{id:"4.6-2", topic:"4.6", q:"IE₁ down a group generally __ because __.", choices:["increases; Zeff increases","decreases; valence e⁻ are farther","stays constant; shielding constant","decreases; proton number decreases"], answer:1, explanation:"Distance and shielding increase, making removal easier."},
+{id:"4.6-3", topic:"4.6", q:"Which has the higher IE₁: B or Be?", choices:["B","Be","Same","Cannot tell"], answer:1, explanation:"A well‑known small exception: Be (filled 2s²) has slightly higher IE₁ than B (2p¹)."},
+{id:"4.6-4", topic:"4.6", q:"Which has the higher IE₁: O or N?", choices:["O","N","Same","Depends on mass"], answer:1, explanation:"Another exception: N (half‑filled 2p³) has slightly higher IE₁ than O (2p⁴)."},
+{id:"4.6-5", topic:"4.6", q:"A very large jump from IE₂ to IE₃ suggests the element has __ valence electrons.", choices:["one","two","three","four"], answer:1, explanation:"After removing two, the next electron would break into a noble‑gas core → big jump → Group 2 element."},
+{id:"4.6-6", topic:"4.6", q:"Which element has the lowest IE₁: K, Ca, or Ga?", choices:["K","Ca","Ga","All same"], answer:0, explanation:"Leftmost and larger radius → easiest to remove → K has lowest IE₁."},
+{id:"4.6-7", topic:"4.6", q:"Why does IE₁ increase from Na to Cl across period 3?", choices:["More shells are added","Shielding increases dramatically","Zeff increases as protons are added","Electrons become heavier"], answer:2, explanation:"Across a period, shielding changes little but Z increases → stronger attraction to valence e⁻."},
+{id:"4.6-8", topic:"4.6", q:"Which has the lower IE₁: Al or B?", choices:["Al","B","Same","Cannot tell"], answer:0, explanation:"Down the group (3), Al’s valence e⁻ are farther and more shielded → lower IE₁."},
+{id:"4.6-9", topic:"4.6", q:"Barium more easily loses an electron than magnesium because __.", choices:["Ba has fewer protons","Ba’s valence e⁻ are farther (n=6)","Mg is a transition metal","Ba has no shielding"], answer:1, explanation:"Greater distance/shielding in Ba lowers IE compared with Mg."},
+{id:"4.6-10", topic:"4.6", q:"Elements with the highest IE₁ are typically __.", choices:["alkali metals","alkaline earth metals","noble gases and top‑right nonmetals","transition metals"], answer:2, explanation:"Top‑right (He, Ne; F, O) have very high IE due to strong nuclear attraction and small size."},
+
+// ===== 4.7 Electronegativity (10) =====
+{id:"4.7-1", topic:"4.7", q:"Electronegativity (EN) generally __ across a period and __ down a group.", choices:["decreases; increases","increases; decreases","stays constant; increases","increases; increases"], answer:1, explanation:"Across: Zeff ↑ → EN ↑. Down: distance/shielding ↑ → EN ↓."},
+{id:"4.7-2", topic:"4.7", q:"Which element has the highest EN: Na, Al, P, S?", choices:["Na","Al","P","S"], answer:3, explanation:"Across period 3, EN increases; S (furthest right here) is highest."},
+{id:"4.7-3", topic:"4.7", q:"Which has higher EN: C or O?", choices:["C","O","Same","Depends on isotope"], answer:1, explanation:"O is to the right of C in period 2 → higher EN."},
+{id:"4.7-4", topic:"4.7", q:"Why do noble gases typically lack EN values?", choices:["They are metals","Their valence shells are full and they rarely form bonds","They are too heavy","They have zero protons"], answer:1, explanation:"With filled valence shells, they seldom form bonds → EN not defined for most."},
+{id:"4.7-5", topic:"4.7", q:"Which set shows decreasing EN? F > O > N > C or C > N > O > F?", choices:["F > O > N > C","C > N > O > F","Both are correct","Neither is correct"], answer:0, explanation:"Across period 2, EN increases left→right → C < N < O < F."},
+{id:"4.7-6", topic:"4.7", q:"Which has greater EN: Li or Be?", choices:["Li","Be","Same","Undefined"], answer:1, explanation:"Across period 2, EN increases; Be > Li."},
+{id:"4.7-7", topic:"4.7", q:"Among O, S, Se, Te, the highest EN is __.", choices:["O","S","Se","Te"], answer:0, explanation:"EN decreases down Group 16; oxygen is at the top."},
+{id:"4.7-8", topic:"4.7", q:"Which pair best explains high nonmetal reactivity toward gaining electrons?", choices:["High IE and low EN","Low IE and low EN","High EN and high electron affinity","Low EN and high density"], answer:2, explanation:"Nonmetals strongly attract electrons (high EN, high EA)."},
+{id:"4.7-9", topic:"4.7", q:"Which has higher EN: Fe or O?", choices:["Fe","O","Same","Depends on oxidation state"], answer:1, explanation:"O is a top‑right p‑block nonmetal → much higher EN than Fe (d‑block metal)."},
+{id:"4.7-10", topic:"4.7", q:"Within Li, Be, Mg, Na, the highest EN is __.", choices:["Li","Be","Mg","Na"], answer:1, explanation:"Across (Li→Be) EN increases; down (Be→Mg) it decreases → Be highest of the set."},
+
+// ===== 4.8 Metallic & Nonmetallic Character and Reactivity (10) =====
+{id:"4.8-1", topic:"4.8", q:"Metallic character increases __ and __ on the periodic table.", choices:["left→right; up","right→left; down","left→right; down","right→left; up"], answer:1, explanation:"More metallic to the left and down (low IE/EN)."},
+{id:"4.8-2", topic:"4.8", q:"Which is the most reactive metal of these: Li, Na, K, Cs?", choices:["Li","Na","K","Cs"], answer:3, explanation:"Alkali metal reactivity increases down the group; Cs is most reactive."},
+{id:"4.8-3", topic:"4.8", q:"Most reactive nonmetal (excluding noble gases) overall is __.", choices:["Cl","F","Br","O"], answer:1, explanation:"Top‑right (excluding NG): Fluorine has the highest EN, strongest oxidizing/reactivity for gaining e⁻."},
+{id:"4.8-4", topic:"4.8", q:"Which element set lists increasing metallic character: P, Si, Al?", choices:["P < Si < Al","Al < Si < P","Si < Al < P","P < Al < Si"], answer:0, explanation:"Left/down trend: Al (most metallic), P (least). So increasing: P → Si → Al."},
+{id:"4.8-5", topic:"4.8", q:"Why do metals tend to form cations?", choices:["They have high EN","They have low IE and low EN","They have full valence shells","They prefer covalent bonding only"], answer:1, explanation:"Low IE makes electron loss easy; low EN means little pull for extra electrons."},
+{id:"4.8-6", topic:"4.8", q:"Which is more active: K or Zn?", choices:["K","Zn","Same","Neither"], answer:0, explanation:"Alkali metals are more reactive (toward losing e⁻) than transition metals like Zn."},
+{id:"4.8-7", topic:"4.8", q:"Which is more nonmetallic: Se or O?", choices:["Se","O","Same","Depends on allotrope"], answer:1, explanation:"Up/right increases nonmetallic character; O is above Se in Group 16."},
+{id:"4.8-8", topic:"4.8", q:"Choose the set of typical metal properties.", choices:["Brittle, insulator, dull","Malleable, conducts heat/electricity, luster","High EN, gain e⁻, brittle","High IE, form anions"], answer:1, explanation:"Metals are malleable/ductile, good conductors, and lustrous."},
+{id:"4.8-9", topic:"4.8", q:"Which group contains the most active metals?", choices:["Group 1","Group 2","Group 17","Group 18"], answer:0, explanation:"Alkali metals (Group 1) are the most reactive metals."},
+{id:"4.8-10", topic:"4.8", q:"Which trend best predicts that iodine is less reactive than chlorine as an oxidizer?", choices:["IE increases down Group 17","EN decreases down Group 17","Atomic radius decreases down Group 17","Metallic character decreases down Group 17"], answer:1, explanation:"Lower EN down the halogens means weaker pull for electrons → less oxidizing/reactive compared to Cl."},
+];
+
+// ====== RENDER ======
+const quizEl = document.getElementById('quiz');
+const resultsEl = document.getElementById('results');
+const overallEl = document.getElementById('overall');
+const byTopicEl = document.getElementById('byTopic');
+const keyEl = document.getElementById('answerKey');
+const keyItemsEl = document.getElementById('keyItems');
+
+const TOPIC_TITLES = {
+  '4.1':'4.1 — Periodic Table & Periodic Law (10)',
+  '4.2':'4.2 — Electron Configuration of Ions & Oxidation States (15)',
+  '4.3':'4.3 — Coulomb\'s Law (10)',
+  '4.4':'4.4 — Atomic Radius (10)',
+  '4.5':'4.5 — Ionic Radius (10)',
+  '4.6':'4.6 — Ionization Energy (10)',
+  '4.7':'4.7 — Electronegativity (10)',
+  '4.8':'4.8 — Metallic & Nonmetallic Character/ Reactivity (10)'
+};
+
+function groupByTopic(items){
+  const map = new Map();
+  for(const q of items){
+    if(!map.has(q.topic)) map.set(q.topic, []);
+    map.get(q.topic).push(q);
+  }
+  return [...map.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+}
+
+function render(){
+  quizEl.innerHTML = '';
+  const groups = groupByTopic(QUESTIONS);
+  for(const [topic, qs] of groups){
+    const topicDiv = document.createElement('div');
+    topicDiv.className = 'topic panel';
+    const h2 = document.createElement('h2');
+    h2.textContent = TOPIC_TITLES[topic]||topic;
+    topicDiv.appendChild(h2);
+
+    qs.forEach((q, idx)=>{
+      const qDiv = document.createElement('div');
+      qDiv.className = 'q';
+      qDiv.id = `q-${q.id}`;
+      const qNum = `${topic}.${idx+1}`;
+      qDiv.innerHTML = `<h3><span class="mono">[${qNum}]</span> ${q.q}</h3>`;
+      const choices = document.createElement('div');
+      choices.className='choices';
+      q.choices.forEach((text, i)=>{
+        const id = `${q.id}-${i}`;
+        const lbl = document.createElement('label');
+        lbl.className = 'choice';
+        lbl.innerHTML = `<input type="radio" name="${q.id}" value="${i}" id="${id}"> <span><strong>${String.fromCharCode(65+i)}.</strong> ${text}</span>`;
+        choices.appendChild(lbl);
+      });
+      qDiv.appendChild(choices);
+      topicDiv.appendChild(qDiv);
+    });
+    quizEl.appendChild(topicDiv);
+  }
+}
+
+render();
+
+// ====== SCORING ======
+function getResponses(){
+  const map = new Map();
+  for(const q of QUESTIONS){
+    const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+    map.set(q.id, sel ? Number(sel.value) : null);
+  }
+  return map;
+}
+
+function score(){
+  const res = getResponses();
+  let correct = 0; let attempted = 0;
+  const perTopic = {};
+  for(const q of QUESTIONS){
+    const pick = res.get(q.id);
+    const ok = pick === q.answer;
+    if(pick !== null) attempted++;
+    if(ok) correct++;
+    if(!perTopic[q.topic]) perTopic[q.topic] = {right:0,total:0};
+    perTopic[q.topic].total++;
+    if(ok) perTopic[q.topic].right++;
+  }
+  return {correct, total:QUESTIONS.length, attempted, perTopic};
+}
+
+function disableAll(){
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.disabled=true);
+}
+
+function enableAll(){
+  document.querySelectorAll('input[type=radio]').forEach(r=>{r.disabled=false;r.checked=false;});
+}
+
+function renderResults(){
+  const s = score();
+  resultsEl.classList.remove('hidden');
+  overallEl.innerHTML = `<div><strong>Overall:</strong> ${s.correct} / ${s.total} correct (${Math.round(100*s.correct/s.total)}%) · Attempted: ${s.attempted}</div>`;
+  byTopicEl.innerHTML = '';
+  for(const [topic, data] of Object.entries(s.perTopic)){
+    const row = document.createElement('div');
+    row.className='row';
+    row.innerHTML = `<span>${TOPIC_TITLES[topic]||topic}</span><span><strong>${data.right}</strong> / ${data.total} (${Math.round(100*data.right/data.total)}%)</span>`;
+    byTopicEl.appendChild(row);
+  }
+}
+
+function renderKey(){
+  keyEl.classList.remove('hidden');
+  keyItemsEl.innerHTML = '';
+  const groups = groupByTopic(QUESTIONS);
+  for(const [topic, qs] of groups){
+    const d = document.createElement('details');
+    d.className='panel';
+    d.open = false;
+    d.innerHTML = `<summary><strong>${TOPIC_TITLES[topic]||topic}</strong></summary>`;
+    const inner = document.createElement('div');
+    qs.forEach((q, i)=>{
+      const letter = String.fromCharCode(65 + q.answer);
+      const chosen = document.querySelector(`input[name="${q.id}"]:checked`);
+      const gotIt = chosen && Number(chosen.value) === q.answer;
+      const youPicked = chosen ? String.fromCharCode(65 + Number(chosen.value)) : '—';
+      const p = document.createElement('p');
+      p.innerHTML = `<span class="mono">[${topic}.${i+1}]</span> <strong class="${gotIt?'ok':'no'}">Correct: ${letter}</strong> · Your answer: ${youPicked}<br><em>${q.explanation}</em>`;
+      inner.appendChild(p);
+    });
+    d.appendChild(inner);
+    keyItemsEl.appendChild(d);
+  }
+}
+
+function resetQuiz(){
+  enableAll();
+  resultsEl.classList.add('hidden');
+  keyEl.classList.add('hidden');
+  keyItemsEl.innerHTML = '';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ====== UI EVENTS ======
+const btnSubmit = document.getElementById('btnSubmit');
+const btnReset = document.getElementById('btnReset');
+const btnJumpKey = document.getElementById('btnJumpKey');
+
+btnSubmit.addEventListener('click', ()=>{
+  disableAll();
+  renderResults();
+  renderKey();
+  keyEl.scrollIntoView({behavior:'smooth'});
+});
+btnReset.addEventListener('click', resetQuiz);
+btnJumpKey.addEventListener('click', ()=>{
+  document.getElementById('answerKey').scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
